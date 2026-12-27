@@ -1,0 +1,61 @@
+[Page:Glossary]
+SectionPrefix=Term
+
+[Term:alien:Alien]
+A UFO or a bird.
+
+[Term:double-play:Double Play]
+The game mode in which two bats play the same round together, one on each side of the playfield. The two players share the lives.
+
+[Term:heading:Heading]
+The direction an object moves in, as one of 64 steps around the circle. The steps start at right and run clockwise.
+
+[Term:metal-brick:Metal brick]
+A brick that takes two hits to break, unless the ball has Smash.
+
+[Term:object:Object]
+Anything the game keeps a place and a frame for, such as a ball, a bat, a prize or an alien.
+
+[Term:pass:Pass]
+One turn of the main loop, which handles every object once and then shows the result.
+
+[Term:sprite:Sprite]
+A piece of art stored with a mask, which decides where the playfield shows through. It has no colors of its own, and takes those of the playfield or the brick behind it.
+
+; validate_glossary_terms.py reads this registry and fails the build on a
+; right-hand form in any label, title or line of prose. A row records a synonym.
+; A row qualified by grammatical role is left to a hand pass.
+[TerminologyRegistry]
+#TABLE(default)
+{ =h Write | =h Not }
+{ prize | bonus, capsule, powerup, power-up }
+{ bomb | bomb prize, prize bomb, caught bomb, catch a bomb, catches a bomb, caught a bomb }
+{ alien | enemy, enemies, creature, monster, saucer }
+{ bat | paddle, racquet, racket }
+{ brick | brik, briks }
+{ metal brick | golden brick, gold brick, two-hit brick }
+{ unbreakable | indestructible }
+{ layout, round | level, levels }
+{ Size, the prize | extended bat, expand prize, bonus size }
+{ blast | explosion, explosions, explode, explodes }
+{ shimmer | shine, shines, twinkle, sparkle }
+{ resize, resizing | change of size }
+{ dots, on the bat | light, lights, running dots, running lights }
+{ divider | separator }
+{ heading | direction code }
+{ playfield | play area, arena, court }
+{ wide bat, normal bat | big bat, small bat }
+{ 400-point sign | 400 sign, 400 points sign }
+{ high score, high-score before a noun | hi-score, hiscore, highscore }
+{ color | colour, colours }
+{ center, centered | centre, centred }
+{ afterward | afterwards }
+{ non-zero | nonzero }
+{ spawn, for a prize | release a prize as a verb }
+{ kind, of object | object type }
+{ image byte | picture byte, pixel byte }
+{ release, of a ball | launch as the verb for a ball }
+{ kill, of an alien | destroy as the verb for an alien }
+{ score title | score heading }
+{ slot, for an object record | object place }
+TABLE#

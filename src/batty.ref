@@ -1,0 +1,236 @@
+[Config]
+RefFiles=graphics.ref;prizes.ref;rounds.ref;sound.ref;glossary.ref
+GameDir=batty
+
+[ImageWriter]
+PNGAlpha=0
+
+[Game]
+Game=Batty
+Release=The complete disassembly
+DisassemblyTableNumCols=4
+LinkOperands=CALL,DEFW,DJNZ,JP,JR,LD
+StyleSheet=skoolkit.css;theme.css;batty.css
+; Hex, to match the hex page filenames CodeFiles sets below.
+AddressAnchor={address#IF({base}==16)(:04x)}
+Copyright=© 1987 Hit Pak (Batty)<br />© 2026 Sergei Morozov (this disassembly)
+Created=Created using <a href="https://skoolkit.ca">SkoolKit</a> #VERSION and <a href="https://github.com/morozov/zx-spectrum-skills/tree/main/zx-game-disasm">zx-game-disasm</a>.
+Font=batty-font.woff2;batty-font.ttf
+; The title of the loading screen, without the "M.C." beside it.
+Logo=#PUSHS #POKES$58FC,0,3;$591C,0,3#SCR1,2,0,29,9,tindex=1,alpha=0(logo|Batty home)#POPS
+
+[Resources]
+frame-*.png=images
+scenery-*.png=images
+rounds/*.png=images/rounds
+clips/*.png=images/clips
+
+[Paths]
+CodeFiles={address:04X}.html
+
+[Index]
+Listing
+Game
+Reference
+
+[Index:Listing:The listing]
+MemoryMap
+RoutinesMap
+DataMap
+UnusedMap
+GameStatusBuffer
+
+[Index:Game:The game]
+Graphics
+Prizes
+Rounds
+Sound
+
+[Index:Reference:Reference]
+Glossary
+
+[MemoryMap:MemoryMap]
+PageByteColumns=0
+
+[MemoryMap:DataMap]
+EntryTypes=bsw
+PageByteColumns=0
+
+[MemoryMap:UnusedMap]
+EntryTypes=u
+LengthColumn=1
+PageByteColumns=0
+
+[PageHeaders]
+Asm-g=Game status
+Asm-s=Data
+GameStatusBuffer=Game status
+Rounds=Rounds
+Glossary=Glossary
+Graphics=Graphics
+Prizes=Prizes
+Sound=Sounds
+
+[Links]
+MemoryMap=Memory map
+GameStatusBuffer=Game status
+Rounds=Rounds and their layouts
+Glossary=Glossary of terms
+Graphics=Graphics
+Prizes=Prizes
+Sound=Sounds
+
+[Titles]
+Asm-s=Data at {entry[address]}
+GameStatusBuffer=Game status
+Rounds=Rounds and their layouts
+Glossary=Glossary of terms
+Graphics=Graphics
+Prizes=Prizes
+Sound=Sounds
+
+; div.frame draws the border around the page: its four corners with the sides
+; next to them, then the bar in the middle of each side.
+[Template:footer]
+<footer>
+<div class="release">{Game[Release]}</div>
+<div class="copyright">{Game[Copyright]}</div>
+<div class="created">{Game[Created]}</div>
+</footer>
+<div class="frame" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b><b></b><b></b><b></b></div>
+
+; A tbody.block holds one full-width row. A tbody.group holds the instructions
+; that one comment covers, with their count in --rows for the listing's grid.
+; The loading screen, at 16384, is a picture whose bytes say nothing as numbers.
+; Its page has one row per comment, without the bytes.
+[Template:asm]
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+<# if({prev_entry[exists]}) #>
+<a href="{prev_entry[href]}">&larr; {prev_entry[address]} <span class="nav-title">{prev_entry[title]}</span></a>
+<# endif #>
+</td>
+<td class="up"><a href="{entry[map_href]}">Map</a></td>
+<td class="next">
+<# if({next_entry[exists]}) #>
+<a href="{next_entry[href]}">{next_entry[address]} &rarr; <span class="nav-title">{next_entry[title]}</span></a>
+<# endif #>
+</td>
+</tr>
+</table>
+<div class="description">{entry[address]}: {entry[title]}</div>
+<table class="disassembly">
+<tbody class="block">
+<tr>
+<td class="routine-comment" colspan="{Game[DisassemblyTableNumCols]}">
+<div class="details">
+<# foreach($paragraph,entry[description]) #>
+<div class="paragraph">
+{$paragraph}
+</div>
+<# endfor #>
+</div>
+<# if(entry[input_registers]) #>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">{Game[InputRegisterTableHeader]}</th>
+</tr>
+<# foreach($reg,entry[input_registers]) #>
+<tr>
+<td class="register">{$reg[name]}</td>
+<td class="register-desc">{$reg[description]}</td>
+</tr>
+<# endfor #>
+</table>
+<# endif #>
+<# if(entry[output_registers]) #>
+<table class="output">
+<tr class="asm-output-header">
+<th colspan="2">{Game[OutputRegisterTableHeader]}</th>
+</tr>
+<# foreach($reg,entry[output_registers]) #>
+<tr>
+<td class="register">{$reg[name]}</td>
+<td class="register-desc">{$reg[description]}</td>
+</tr>
+<# endfor #>
+</table>
+<# endif #>
+</td>
+</tr>
+<# foreach($instruction,entry[instructions]) #>
+<# if($instruction[block_comment]) #>
+<tbody class="block">
+<tr>
+<td class="routine-comment" colspan="{Game[DisassemblyTableNumCols]}">
+<span id="{$instruction[anchor]}"></span>
+<div class="comments">
+<# foreach($paragraph,$instruction[block_comment]) #>
+<div class="paragraph">
+{$paragraph}
+</div>
+<# endfor #>
+</div>
+</td>
+</tr>
+<# endif #>
+<# if({entry[location]}==16384) #>
+<# if({$instruction[comment_rowspan]}) #>
+<tbody class="group" style="--rows: 1">
+<tr>
+<td class="asm-label">{$instruction[label]}</td>
+<td class="address-{$instruction[called]}"><span id="{$instruction[anchor]}"></span>{$instruction[address]}</td>
+<td class="instruction"></td>
+<td class="comment-{entry[annotated]}">{$instruction[comment]}</td>
+</tr>
+<# endif #>
+<# else #>
+<# if($instruction[comment_rowspan]) #>
+<tbody class="group" style="--rows: {$instruction[comment_rowspan]}">
+<# endif #>
+<tr>
+<# if({entry[labels]}) #>
+<td class="asm-label">{$instruction[label]}</td>
+<# endif #>
+<td class="address-{$instruction[called]}"><span id="{$instruction[anchor]}"></span>{$instruction[address]}</td>
+<# if({entry[show_bytes]}) #>
+<td class="bytes">{$instruction[bytes]:{Game[Bytes]}}</td>
+<# endif #>
+<td class="instruction">{$instruction[operation]}</td>
+<# if($instruction[comment_rowspan]) #>
+<td class="comment-{entry[annotated]}" rowspan="{$instruction[comment_rowspan]}">{$instruction[comment]}</td>
+<# endif #>
+</tr>
+<# endif #>
+<# endfor #>
+<# if(entry[end_comment]) #>
+<tbody class="block">
+<tr>
+<td class="routine-comment" colspan="{Game[DisassemblyTableNumCols]}">
+<div class="comments">
+<# foreach($paragraph,entry[end_comment]) #>
+<div class="paragraph">
+{$paragraph}
+</div>
+<# endfor #>
+</div>
+</td>
+</tr>
+<# endif #>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+<# if({prev_entry[exists]}) #>
+<a href="{prev_entry[href]}">&larr; {prev_entry[address]} <span class="nav-title">{prev_entry[title]}</span></a>
+<# endif #>
+</td>
+<td class="up"><a href="{entry[map_href]}">Map</a></td>
+<td class="next">
+<# if({next_entry[exists]}) #>
+<a href="{next_entry[href]}">{next_entry[address]} &rarr; <span class="nav-title">{next_entry[title]}</span></a>
+<# endif #>
+</td>
+</tr>
+</table>

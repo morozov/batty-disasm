@@ -1,0 +1,72 @@
+[Page:Rounds]
+PageContent=#INCLUDE(RoundsContent)
+
+[RoundsContent]
+<h2 class="ref-section" id="what-a-round-is">What a round is</h2>
+
+<div class="paragraph">
+A round is one play through a layout of bricks and magnets. After the last layout the game goes back to the first, and #R$BBE0(the round number counts on). The #R$8F60(panel before each serve) shows the last two digits of that number.
+</div>
+
+<div class="paragraph">
+The game #R$BA4C(draws the playfield anew) for each round and for each life. In a new life, the gaps are still there, and a metal brick that took its first hit needs only one more.
+</div>
+
+<h2 class="ref-section" id="next-round-or-lost-life">Next round or lost life</h2>
+
+#TABLE(default)
+{ =h What happens | =h What follows }
+{ The last breakable brick breaks | The #R$BC10(next round starts) }
+{ The bat catches the Rocket prize | The bat #R$BB6A(flies away). The next round starts }
+{ The last ball leaves the playfield, or a bomb hits the bat | The player #R$BC69(loses a life). With lives left, the player goes on in the same round. If two players take turns, the other one plays first, unless that player has no lives left }
+{ The last ball leaves, or a bomb hits the bat, just as the last breakable brick breaks | The next round starts, and the player loses no life }
+TABLE#
+
+<h2 class="ref-section" id="later-rounds">What changes in later rounds</h2>
+
+<div class="paragraph">
+The kind of alien changes with every round: birds come in the odd rounds, UFOs in the even ones. No alien comes on layout 5, or while a bat holds the Kill Aliens prize. Otherwise aliens #R$9EAA(come) one at a time when 43 or fewer breakable bricks are left.
+</div>
+
+<div class="paragraph">
+Each prize has a share out of 16, and round 7 changes some of the shares.
+</div>
+
+#INCLUDE(RoundPrizes)
+
+<div class="paragraph">
+From round 7 on, the game #R$9D5A(turns down a Rocket at random), about three times in four.
+</div>
+
+<h2 class="ref-section" id="magnets">Magnets</h2>
+
+<div class="round-figures">
+<figure><img src="images/udgs/spr_magnet_on.png" alt="Magnet that is on" /><figcaption>#R$7938(On)</figcaption></figure>
+<figure><img src="images/udgs/spr_magnet_off.png" alt="Magnet that is off" /><figcaption>#R$78AC(Off)</figcaption></figure>
+</div>
+
+<div class="paragraph">
+A magnet that is on #R$A27E(bends the path of a ball). Bullets, prizes, bombs and aliens pass over every magnet.
+</div>
+
+<div class="paragraph">
+The ball turns for as long as it overlaps the magnet. The magnet lets go when the ball is clear of it, or at once if it switches off.
+</div>
+
+<div class="round-figures">
+<figure><img src="images/rounds/path-under-on.png" alt="Bent path of a ball under a magnet that is on" width="336" height="192" /><figcaption>Under a magnet that is on</figcaption></figure>
+<figure><img src="images/rounds/path-over-on.png" alt="Bent path of a ball over a magnet that is on" width="336" height="192" /><figcaption>Over a magnet that is on</figcaption></figure>
+<figure><img src="images/rounds/path-under-off.png" alt="Straight path of a ball past a magnet that is off" width="336" height="192" /><figcaption>Past a magnet that is off</figcaption></figure>
+</div>
+
+<div class="paragraph">
+Each draw of the playfield #R$8D4C(sets every magnet on or off at random), so a new life can change them. During play, the game also #R$8E72(switches a random magnet) at random moments.
+</div>
+
+<h2 class="ref-section" id="layout-by-layout">Layout by layout</h2>
+
+<div class="paragraph">
+Before each serve, the unbreakable bricks #R$B765(shimmer), and so do the metal ones that still take two hits.
+</div>
+
+#INCLUDE(RoundCards)

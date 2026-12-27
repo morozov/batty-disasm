@@ -1,0 +1,158 @@
+[Page:Prizes]
+PageContent=#INCLUDE(PrizesContent)
+
+[PrizesContent]
+<div class="paragraph">
+Every catch scores #R$A6A9(400 points). A lost life or a new round #R$B7F8(ends every effect that still lasts).
+</div>
+
+<h2 class="ref-section" id="prizes">What each prize does</h2>
+
+<section class="clip-card">
+<img class="clip" src="images/clips/prize-size.png" alt="A bat catches the Size prize" />
+<div>
+<h3 class="ref-subsection" id="size">#R$8B6C(Size)</h3>
+<div class="paragraph">
+The bat grows.
+</div>
+<dl>
+<dt>Lasts</dt>
+<dd>Until the bat catches another prize</dd>
+</dl>
+</div>
+</section>
+
+<section class="clip-card">
+<img class="clip" src="images/clips/prize-gun.png" alt="A bat catches the Gun prize" />
+<div>
+<h3 class="ref-subsection" id="gun">#R$8C0C(Gun)</h3>
+<div class="paragraph">
+The bat opens a gun, and the fire key shoots. Two bullets can fly at a time.
+</div>
+<dl>
+<dt>Lasts</dt>
+<dd>Until the bat catches another prize</dd>
+<dt>Double Play</dt>
+<dd>Only one of the bats can have a gun.</dd>
+</dl>
+</div>
+</section>
+
+<section class="clip-card">
+<img class="clip" src="images/clips/prize-triple-ball.png" alt="A bat catches the Triple ball prize" />
+<div>
+<h3 class="ref-subsection" id="triple-ball">#R$8CEA(Triple ball)</h3>
+<div class="paragraph">
+Two more balls start at the place of the ball in play. They have its speed and fan out from its course.
+</div>
+</div>
+</section>
+
+<section class="clip-card">
+<img class="clip" src="images/clips/prize-hand.png" alt="A bat catches the Hand prize" />
+<div>
+<h3 class="ref-subsection" id="hand">#R$8B22(Hand)</h3>
+<div class="paragraph">
+The bat holds each ball that it catches. The fire key releases the ball, or the ball leaves by itself after about 3.5 seconds. A wide bat holds no ball until it is back at its normal width.
+</div>
+<dl>
+<dt>Lasts</dt>
+<dd>Until the bat catches another prize</dd>
+</dl>
+</div>
+</section>
+
+<section class="clip-card">
+<img class="clip" src="images/clips/prize-slow.png" alt="A bat catches the Slow prize" />
+<div>
+<h3 class="ref-subsection" id="slow">#R$8BB0(Slow)</h3>
+<div class="paragraph">
+Every ball slows down to a speed below that of a serve.
+</div>
+<dl>
+<dt>Lasts</dt>
+<dd>Until the balls speed up again, after about 14 to 19 seconds</dd>
+</dl>
+</div>
+</section>
+
+<section class="clip-card">
+<img class="clip" src="images/clips/prize-extra-life.png" alt="A bat catches the Extra life prize" />
+<div>
+<h3 class="ref-subsection" id="extra-life">#R$8C44(Extra life)</h3>
+</div>
+</section>
+
+<section class="clip-card">
+<img class="clip" src="images/clips/prize-rocket.png" alt="A bat catches the Rocket prize" />
+<div>
+<h3 class="ref-subsection" id="rocket">#R$891C(Rocket)</h3>
+<div class="paragraph">
+The rocket #R$BB6A(carries the bat out), and the round is won. Every breakable brick left on the playfield #R$AF81(scores its points).
+</div>
+<dl>
+<dt>Double Play</dt>
+<dd>The players score the bricks left in turns, one brick each.</dd>
+</dl>
+</div>
+</section>
+
+<section class="clip-card">
+<img class="clip" src="images/clips/prize-smash.png" alt="A bat catches the Smash prize" />
+<div>
+<h3 class="ref-subsection" id="smash">#R$8A6A(Smash)</h3>
+<div class="paragraph">
+Every ball flies on through the bricks. It breaks a metal brick at the first hit. Of all bricks, only an unbreakable one turns it back.
+</div>
+<dl>
+<dt>Lasts</dt>
+<dd>About 10 seconds with one ball, and less with more balls. The next prize ends it sooner.</dd>
+<dt>Double Play</dt>
+<dd>It works for every ball, whichever bat holds the prize. A prize that the other bat catches starts the time again.</dd>
+</dl>
+</div>
+</section>
+
+<section class="clip-card">
+<img class="clip" src="images/clips/prize-5000.png" alt="A bat catches the 5000 points prize" />
+<div>
+<h3 class="ref-subsection" id="5000">#R$8C94(5000 points)</h3>
+<div class="paragraph">
+The player scores 5,000 points on top of the 400 for the catch.
+</div>
+</div>
+</section>
+
+<section class="clip-card">
+<img class="clip" src="images/clips/prize-kill-aliens.png" alt="A bat catches the Kill Aliens prize" />
+<div>
+<h3 class="ref-subsection" id="kill-aliens">#R$8AC6(Kill Aliens)</h3>
+<div class="paragraph">
+The alien in play dies and scores its 350 points. No other alien comes while the bat holds the prize.
+</div>
+<dl>
+<dt>Lasts</dt>
+<dd>Until the bat catches another prize</dd>
+</dl>
+</div>
+</section>
+
+<h2 class="ref-section" id="fall">How a prize comes to fall</h2>
+
+<div class="paragraph">
+Any brick can drop a prize when a ball or a bullet breaks it. The game #R$B2B2(decides at random), and a little under a third of the broken bricks call for a prize. The prize then falls only if no bomb, 400-point sign or other prize is on the playfield. In Double Play, a brick in the #R$9D5F(middle column) drops nothing.
+</div>
+
+<div class="paragraph">
+The game picks a prize at random from #R$9E4A(the list of the round). The #LINK(Rounds#later-rounds)(share of each prize) depends on the round. The game #R$9DC0(picks again) in these cases:
+</div>
+
+#TABLE(default)
+{ =h Prize | =h Picked again when }
+{ Any prize | the bat already holds the same one (in Double Play, the bat on the side of the brick) }
+{ Gun | either bat holds a Gun in Double Play }
+{ Triple ball | more than one ball is in play }
+{ Slow | a ball is already that slow }
+{ Extra life | a bat already caught one in this life }
+{ Rocket | at random, #LINK(Rounds#later-rounds)(from round 7 on) }
+TABLE#

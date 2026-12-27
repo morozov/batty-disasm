@@ -1,0 +1,90 @@
+; SkoolKit expands no PageContent on a page with a SectionPrefix, so the notes
+; below are an [Audio:...] section too. The #AUDIO macros here only name the
+; files. The handler's entry in batty.ctl renders each one.
+[Page:Sound]
+SectionPrefix=Audio
+
+[Audio:sfx-menu-choice:Control choice]
+A player #R$C143(picks the next controls) in the main menu.
+
+#AUDIO0(sfx_menu_choice.wav)
+
+[Audio:sfx-ball-release:Ball release]
+A bat #R$C116(releases the ball) at the serve, or after a catch with the Hand prize.
+
+#AUDIO0(sfx_ball_release.wav)
+
+[Audio:sfx-bounce:Ball bounce]
+A ball #R$C16F(hits a wall or a bat).
+
+#AUDIO0(sfx_bounce.wav)
+
+[Audio:sfx-brick-break:Broken brick]
+A ball #R$C0F3(breaks a brick). A bullet breaks a brick in silence.
+
+#AUDIO0(sfx_brick_break.wav)
+
+[Audio:sfx-brick-hit:Brick that does not break]
+A ball or a bullet #R$C101(hits a brick) and leaves it in place. The sound also plays in the shimmer before a serve.
+
+#AUDIO0(sfx_brick_hit.wav)
+
+[Audio:sfx-magnet:Magnet]
+A magnet #R$C151(switches on or off).
+
+#AUDIO0(sfx_magnet.wav)
+
+[Audio:sfx-prize:Caught prize]
+A bat #R$C241(catches a prize) other than Extra life. For Rocket, the sound of the rocket can take its place.
+
+#AUDIO0(sfx_prize.wav)
+
+[Audio:sfx-bat-grow:Bat grows]
+A bat catches the Size prize and #R$C200(grows).
+
+#AUDIO0(sfx_bat_grow.wav)
+
+[Audio:sfx-bat-shrink:Bat shrinks]
+A wide bat catches a prize other than Size or Rocket, and #R$C21D(shrinks) to its normal size.
+
+#AUDIO0(sfx_bat_shrink.wav)
+
+[Audio:gun-change-sound:Gun opens or closes]
+A bat catches the Gun prize and its #R$A080(gun opens). The gun closes when the bat catches a prize other than Gun or Rocket.
+
+#AUDIO0(gun_change_sound.wav)
+
+[Audio:sfx-bullet:Shot]
+A bat with the Gun prize #R$C235(fires a bullet).
+
+#AUDIO0(sfx_bullet.wav)
+
+[Audio:sfx-alien-killed:Killed alien]
+A ball, a bullet, a bat or the Kill Aliens prize #R$C1A8(kills an alien). The sound changes at random from kill to kill.
+
+#AUDIO0(sfx_alien_killed.wav)
+
+[Audio:sfx-extra-life:Extra life]
+The player #R$C1CF(gains a life), from the Extra life prize or from the score.
+
+#AUDIO0(sfx_extra_life.wav)
+
+[Audio:sfx-life-lost:Lost life]
+The bat #R$C1ED(bursts into sparks).
+
+#AUDIO0(sfx_life_lost.wav)
+
+[Audio:sfx-rocket:Rocket]
+The #R$C17A(rocket) carries the bat away, and the game then adds the points of the bricks left.
+
+#AUDIO0(sfx_rocket.wav)
+
+[Audio:sfx-letter-change:Letter change]
+The player #R$C159(steps to another character) in the name for the high-score table.
+
+#AUDIO0(sfx_letter_change.wav)
+
+[Audio:sfx-letter-enter:Letter entered]
+The player #R$C168(enters a character) of the name.
+
+#AUDIO0(sfx_letter_enter.wav)

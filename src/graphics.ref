@@ -1,0 +1,439 @@
+[Page:Graphics]
+PageContent=#INCLUDE(GraphicsContent)
+
+[GraphicsContent]
+<h2 class="ref-section" id="loading-screen">#R$4000(Loading screen)</h2>
+
+<div class="pics one">
+<figure class="pic">
+<div class="plate"><img src="images/scr/loading_screen.png" alt="Loading screen" /></div>
+</figure>
+</div>
+
+<h2 class="ref-section" id="menu">#R$93F8(Main menu)</h2>
+
+<div class="pics one">
+<figure class="pic">
+<div class="plate"><img src="images/clips/main-menu.png" alt="Main menu" /></div>
+</figure>
+</div>
+
+<div class="pics">
+<figure class="pic">
+<div class="plate"><img src="images/udgs/pic_pointer_1.png" alt="Pointer 1" /></div>
+<figcaption><div class="name">#R$92C1(Pointer 1)</div></figcaption>
+</figure>
+<figure class="pic">
+<div class="plate"><img src="images/udgs/pic_pointer_2.png" alt="Pointer 2" /></div>
+<figcaption><div class="name">#R$9303(Pointer 2)</div></figcaption>
+</figure>
+<figure class="pic">
+<div class="plate"><img src="images/udgs/pic_press_a.png" alt="PRESS A" /></div>
+<figcaption><div class="name">#R$938C(PRESS A)</div></figcaption>
+</figure>
+<figure class="pic">
+<div class="plate"><img src="images/udgs/pic_press_b.png" alt="PRESS B" /></div>
+<figcaption><div class="name">#R$93C2(PRESS B)</div></figcaption>
+</figure>
+</div>
+
+<h3 class="ref-subsection" id="font">#R$6A15(Font)</h3>
+
+<div class="pics one">
+<figure class="pic"><div class="plate glyphs"><img src="images/udgs/font_letters_a_m.png" alt="The letters A to M" /><img src="images/udgs/font_letters_n_z.png" alt="The letters N to Z" /><img src="images/udgs/font_digits.png" alt="The digits 0 to 9" /><img src="images/udgs/font_symbols.png" alt="The punctuation marks and symbols" /></div>
+</figure>
+</div>
+
+<h2 class="ref-section" id="playfield">Playfield</h2>
+
+<div class="pics one">
+<figure class="pic">
+<div class="plate"><img src="images/clips/playfield.png" alt="Game for one player" /></div>
+<figcaption><div class="name">#R$BE8B(Game for one player)</div></figcaption>
+</figure>
+<figure class="pic">
+<div class="plate"><img src="images/clips/playfield-double-play.png" alt="Double Play" /></div>
+<figcaption><div class="name">#R$BE8B(Double Play)</div></figcaption>
+</figure>
+</div>
+
+<h3 class="ref-subsection" id="backgrounds">Backgrounds</h3>
+
+<div class="pics">
+<figure class="pic">
+<div class="plate"><img src="images/clips/ground-1.png" alt="Background 1" /></div>
+<figcaption><div class="name">#R$C015(Background 1)</div></figcaption>
+</figure>
+<figure class="pic">
+<div class="plate"><img src="images/clips/ground-2.png" alt="Background 2" /></div>
+<figcaption><div class="name">#R$8EE8(Background 2)</div></figcaption>
+</figure>
+<figure class="pic">
+<div class="plate"><img src="images/clips/ground-3.png" alt="Background 3" /></div>
+<figcaption><div class="name">#R$8F10(Background 3)</div></figcaption>
+</figure>
+<figure class="pic">
+<div class="plate"><img src="images/clips/ground-4.png" alt="Background 4" /></div>
+<figcaption><div class="name">#R$8F38(Background 4)</div></figcaption>
+</figure>
+</div>
+
+<h3 class="ref-subsection" id="border">Border</h3>
+
+<div class="pics">
+<figure class="pic">
+<div class="plate"><img src="images/udgs/border_top_left_corner.png" alt="Corner" /></div>
+<figcaption><div class="name">#R$6BCD(Corner)</div></figcaption>
+</figure>
+<figure class="pic">
+<div class="plate"><img src="images/udgs/border_top_left_pipe.png" alt="Pipe at the top" /></div>
+<figcaption><div class="name">#R$6BF5(Pipe at the top)</div></figcaption>
+</figure>
+<figure class="pic">
+<div class="plate"><img src="images/udgs/border_left_bar.png" alt="Bar at the side" /></div>
+<figcaption><div class="name">#R$6B3F(Bar at the side)</div></figcaption>
+</figure>
+<figure class="pic">
+<div class="plate"><img src="images/udgs/border_left_pipe.png" alt="Pipe at the side" /></div>
+<figcaption><div class="name">#R$6B8F(Pipe at the side)</div></figcaption>
+</figure>
+</div>
+
+<h3 class="ref-subsection" id="signs">Scores, lives and divider</h3>
+
+<div class="pics">
+<figure class="pic">
+<div class="plate"><img src="images/udgs/spr_1up.png" alt="1UP" /></div>
+<figcaption><div class="name">#R$68ED(1UP)</div></figcaption>
+</figure>
+<figure class="pic">
+<div class="plate"><img src="images/udgs/spr_high_score.png" alt="HI" /></div>
+<figcaption><div class="name">#R$6951(HI)</div></figcaption>
+</figure>
+<figure class="pic">
+<div class="plate"><img src="images/udgs/spr_2up.png" alt="2UP" /></div>
+<figcaption><div class="name">#R$691F(2UP)</div></figcaption>
+</figure>
+<figure class="pic">
+<div class="plate"><img src="images/udgs/spr_life.png" alt="Spare life" /></div>
+<figcaption><div class="name">#R$7AFC(Spare life)</div></figcaption>
+</figure>
+</div>
+
+<div class="pics digits">
+<figure class="pic">
+<div class="plate"><img src="images/udgs/spr_score_digits.png" alt="Score digits" /></div>
+<figcaption><div class="name">#R$6973(Score digits)</div></figcaption>
+</figure>
+<figure class="pic">
+<div class="plate"><img src="images/udgs/spr_divider.png" alt="Divider" /></div>
+<figcaption><div class="name">#R$7A2A(Divider)</div></figcaption>
+</figure>
+</div>
+
+<h2 class="ref-section" id="bricks">Bricks</h2>
+
+<div class="pics small">
+<figure class="pic">
+<div class="plate">#UDGARRAY2,,3,2($AEFF-$AF00)[$AEECx2](pic_brick_red|Red brick)</div>
+<figcaption><div class="name">#R$AEEC(Red)</div></figcaption>
+</figure>
+<figure class="pic">
+<div class="plate">#UDGARRAY2,,3,2($AEFF-$AF00)[$AEEDx2](pic_brick_blue|Blue brick)</div>
+<figcaption><div class="name">#R$AEED(Blue)</div></figcaption>
+</figure>
+<figure class="pic">
+<div class="plate">#UDGARRAY2,,3,2($AEFF-$AF00)[$AEEEx2](pic_brick_magenta|Magenta brick)</div>
+<figcaption><div class="name">#R$AEEE(Magenta)</div></figcaption>
+</figure>
+<figure class="pic">
+<div class="plate">#UDGARRAY2,,3,2($AEFF-$AF00)[$AEEFx2](pic_brick_green|Green brick)</div>
+<figcaption><div class="name">#R$AEEF(Green)</div></figcaption>
+</figure>
+<figure class="pic">
+<div class="plate">#UDGARRAY2,,3,2($AEFF-$AF00)[$AEF0x2](pic_brick_yellow|Yellow brick)</div>
+<figcaption><div class="name">#R$AEF0(Yellow)</div></figcaption>
+</figure>
+<figure class="pic">
+<div class="plate">#UDGARRAY2,,3,2($AEFF-$AF00)[$AEF1x2](pic_brick_black|Black brick)</div>
+<figcaption><div class="name">#R$AEF1(Black)</div></figcaption>
+</figure>
+</div>
+
+<h3 class="ref-subsection" id="shimmer">Shimmer and gaps</h3>
+
+<div class="pics two">
+<figure class="pic">
+<div class="plate"><img src="images/clips/shimmer.png" alt="Shimmer before the serve" /></div>
+<figcaption><div class="name">#R$B765(Shimmer before the serve)</div></figcaption>
+</figure>
+<figure class="pic">
+<div class="plate"><img src="images/clips/brick-gap.png" alt="Gap of a broken brick" /></div>
+<figcaption><div class="name">#R$B717(Gap of a broken brick)</div></figcaption>
+</figure>
+</div>
+
+<div class="reel-row">
+<figure class="pic">
+<div class="plate"><img src="images/udgs/pic_brick_shimmer.png" alt="Shimmer after a hit" /></div>
+<figcaption><div class="name">#R$AF6F(Shimmer after a hit)</div></figcaption>
+</figure>
+<figure class="reel"><div class="cels">
+<div class="cel"><img src="images/udgs/pic_brick_shimmer_1.png" alt="Shimmer, frame 1" /><div>#R$AF0F(1)</div></div>
+<div class="cel"><img src="images/udgs/pic_brick_shimmer_2.png" alt="Shimmer, frame 2" /><div>#R$AF4F(2)</div></div>
+<div class="cel"><img src="images/udgs/pic_brick_shimmer_3.png" alt="Shimmer, frame 3" /><div>#R$AF1F(3)</div></div>
+<div class="cel"><img src="images/udgs/pic_brick_shimmer_4.png" alt="Shimmer, frame 4" /><div>#R$AF5F(4)</div></div>
+<div class="cel"><img src="images/udgs/pic_brick_shimmer_5.png" alt="Shimmer, frame 5" /><div>#R$AF2F(5)</div></div>
+<div class="cel"><img src="images/udgs/pic_brick_shimmer_6.png" alt="Shimmer, frame 6" /><div>#R$AF3F(6)</div></div>
+</div></figure>
+</div>
+
+<h2 class="ref-section" id="magnets">Magnets</h2>
+
+<div class="pics two">
+<figure class="pic">
+<div class="plate"><img src="images/udgs/spr_magnet_off.png" alt="Magnet that is off" /></div>
+<figcaption><div class="name">#R$78AC(Magnet that is off)</div></figcaption>
+</figure>
+<figure class="pic">
+<div class="plate"><img src="images/udgs/spr_magnet_on.png" alt="Magnet that is on" /></div>
+<figcaption><div class="name">#R$7938(Magnet that is on)</div></figcaption>
+</figure>
+</div>
+
+<h2 class="ref-section" id="bats">Bats</h2>
+
+<div class="pics two">
+<figure class="pic">
+<div class="plate"><img src="images/udgs/spr_bat_normal.png" alt="Normal bat" /></div>
+<figcaption><div class="name">#R$7E38(Normal bat)</div></figcaption>
+</figure>
+<figure class="pic">
+<div class="plate"><img src="images/udgs/spr_bat_wide.png" alt="Wide bat" /></div>
+<figcaption><div class="name">#R$7F42(Wide bat)</div></figcaption>
+</figure>
+<figure class="pic">
+<div class="plate"><img src="images/clips/spr_bat_dots_normal.png" alt="Dots on the normal bat" /></div>
+<figcaption><div class="name">#R$B8E6(Dots on the normal bat)</div></figcaption>
+</figure>
+<figure class="pic">
+<div class="plate"><img src="images/clips/spr_bat_dots_wide.png" alt="Dots on the wide bat" /></div>
+<figcaption><div class="name">#R$B8E6(Dots on the wide bat)</div></figcaption>
+</figure>
+</div>
+
+<h3 class="ref-subsection" id="resize">The bat that grows</h3>
+
+<div class="pics three">
+<figure class="pic">
+<div class="plate"><img src="images/clips/spr_bat_grows.png" alt="Growth" /></div>
+<figcaption><div class="name">#R$9FB8(Growth)</div></figcaption>
+</figure>
+<figure class="pic">
+<div class="plate"><img src="images/udgs/spr_bat_left.png" alt="Left part of the bat" /></div>
+<figcaption><div class="name">#R$7EF2(Left part)</div></figcaption>
+</figure>
+<figure class="pic">
+<div class="plate"><img src="images/udgs/spr_bat_right.png" alt="Right part of the bat" /></div>
+<figcaption><div class="name">#R$7EA2(Right part)</div></figcaption>
+</figure>
+</div>
+
+<h3 class="ref-subsection" id="gun-bat">The gun that opens and closes</h3>
+
+<div class="reel-row">
+<figure class="pic">
+<div class="plate"><img src="images/udgs/spr_bat_gun_change.png" alt="Gun change" /></div>
+<figcaption><div class="name">#R$9F64(Gun change)</div></figcaption>
+</figure>
+<figure class="reel"><div class="cels">
+<div class="cel"><img src="images/udgs/spr_bat_gun_change_1.png" alt="Gun change, frame 1" /><div>#R$7FE0(1)</div></div>
+<div class="cel"><img src="images/udgs/spr_bat_gun_change_2.png" alt="Gun change, frame 2" /><div>#R$804A(2)</div></div>
+<div class="cel"><img src="images/udgs/spr_bat_gun_change_3.png" alt="Gun change, frame 3" /><div>#R$80B4(3)</div></div>
+<div class="cel"><img src="images/udgs/spr_bat_gun_change_4.png" alt="Gun change, frame 4" /><div>#R$811E(4)</div></div>
+<div class="cel"><img src="images/udgs/spr_bat_gun.png" alt="The bat with its gun open" /><div>#R$8188(Open)</div></div>
+</div></figure>
+</div>
+
+<h2 class="ref-section" id="balls">Balls</h2>
+
+<div class="pics two">
+<figure class="pic">
+<div class="plate"><img src="images/udgs/spr_ball.png" alt="Ball" /></div>
+<figcaption><div class="name">#R$7B16(Ball)</div></figcaption>
+</figure>
+<figure class="pic">
+<div class="plate"><img src="images/udgs/spr_ball_smash.png" alt="Ball with Smash" /></div>
+<figcaption><div class="name">#R$7A8C(Ball with Smash)</div></figcaption>
+</figure>
+</div>
+
+<h2 class="ref-section" id="prizes">Prizes and the 400-point sign</h2>
+
+<div class="pics small">
+<figure class="pic">
+<div class="plate"><img src="images/udgs/spr_prize_size.png" alt="Size" /></div>
+<figcaption><div class="name">#R$8B6C(Size)</div></figcaption>
+</figure>
+<figure class="pic">
+<div class="plate"><img src="images/udgs/spr_prize_gun.png" alt="Gun" /></div>
+<figcaption><div class="name">#R$8C0C(Gun)</div></figcaption>
+</figure>
+<figure class="pic">
+<div class="plate"><img src="images/udgs/spr_prize_triple_ball.png" alt="Triple ball" /></div>
+<figcaption><div class="name">#R$8CEA(Triple ball)</div></figcaption>
+</figure>
+<figure class="pic">
+<div class="plate"><img src="images/udgs/spr_prize_hand.png" alt="Hand" /></div>
+<figcaption><div class="name">#R$8B22(Hand)</div></figcaption>
+</figure>
+<figure class="pic">
+<div class="plate"><img src="images/udgs/spr_prize_slow.png" alt="Slow" /></div>
+<figcaption><div class="name">#R$8BB0(Slow)</div></figcaption>
+</figure>
+<figure class="pic">
+<div class="plate"><img src="images/udgs/spr_prize_extra_life.png" alt="Extra life" /></div>
+<figcaption><div class="name">#R$8C44(Extra life)</div></figcaption>
+</figure>
+<figure class="pic">
+<div class="plate"><img src="images/udgs/spr_rocket_1_prize.png" alt="Rocket" /></div>
+<figcaption><div class="name">#R$891C(Rocket)</div></figcaption>
+</figure>
+<figure class="pic">
+<div class="plate"><img src="images/udgs/spr_prize_smash.png" alt="Smash" /></div>
+<figcaption><div class="name">#R$8A6A(Smash)</div></figcaption>
+</figure>
+<figure class="pic">
+<div class="plate"><img src="images/udgs/spr_prize_5000.png" alt="5000 points" /></div>
+<figcaption><div class="name">#R$8C94(5000 points)</div></figcaption>
+</figure>
+<figure class="pic">
+<div class="plate"><img src="images/udgs/spr_prize_kill_aliens.png" alt="Kill Aliens" /></div>
+<figcaption><div class="name">#R$8AC6(Kill Aliens)</div></figcaption>
+</figure>
+<figure class="pic">
+<div class="plate"><img src="images/udgs/spr_400_point_sign.png" alt="400-point sign" /></div>
+<figcaption><div class="name">#R$7ABE(400-point sign)</div></figcaption>
+</figure>
+</div>
+
+<h2 class="ref-section" id="bullets">Bullets</h2>
+
+<div class="reel-row">
+<figure class="pic">
+<div class="plate"><img src="images/udgs/spr_bullet_flight.png" alt="Bullet" /></div>
+<figcaption><div class="name">#R$A5A3(Bullet)</div></figcaption>
+</figure>
+<figure class="reel"><div class="cels">
+<div class="cel"><img src="images/udgs/spr_bullet_1.png" alt="Bullet, frame 1" /><div>#R$7DD2(1)</div></div>
+<div class="cel"><img src="images/udgs/spr_bullet_2.png" alt="Bullet, frame 2" /><div>#R$7DE4(2)</div></div>
+</div></figure>
+</div>
+
+<div class="reel-row">
+<figure class="pic">
+<div class="plate"><img src="images/udgs/spr_bullet_blast.png" alt="Bullet blast" /></div>
+<figcaption><div class="name">#R$A5A3(Bullet blast)</div></figcaption>
+</figure>
+<figure class="reel"><div class="cels">
+<div class="cel"><img src="images/udgs/spr_bullet_blast_1.png" alt="Bullet blast, frame 1" /><div>#R$7DF6(1)</div></div>
+<div class="cel"><img src="images/udgs/spr_bullet_blast_2.png" alt="Bullet blast, frame 2" /><div>#R$7E04(2)</div></div>
+<div class="cel"><img src="images/udgs/spr_bullet_blast_3.png" alt="Bullet blast, frame 3" /><div>#R$7E14(3)</div></div>
+<div class="cel"><img src="images/udgs/spr_bullet_blast_4.png" alt="Bullet blast, frame 4" /><div>#R$7E26(4)</div></div>
+</div></figure>
+</div>
+
+<h2 class="ref-section" id="rocket">Rocket</h2>
+
+<div class="reel-row">
+<figure class="pic">
+<div class="plate"><img src="images/udgs/spr_rocket_flight.png" alt="Rocket in flight" /></div>
+<figcaption><div class="name">#R$A89A(Rocket in flight)</div></figcaption>
+</figure>
+<figure class="reel"><div class="cels">
+<div class="cel"><img src="images/udgs/spr_rocket_1.png" alt="Rocket, frame 1" /><div>#R$891C(1)</div></div>
+<div class="cel"><img src="images/udgs/spr_rocket_2.png" alt="Rocket, frame 2" /><div>#R$89C0(2)</div></div>
+</div></figure>
+</div>
+
+<h2 class="ref-section" id="aliens">Aliens</h2>
+
+<h3 class="ref-subsection" id="bird">Bird</h3>
+
+<div class="reel-row">
+<figure class="pic">
+<div class="plate"><img src="images/udgs/spr_bird_flight.png" alt="Bird in flight" /></div>
+<figcaption><div class="name">#R$A9BC(Bird in flight)</div></figcaption>
+</figure>
+<figure class="reel"><div class="cels">
+<div class="cel"><img src="images/udgs/spr_bird_1.png" alt="Bird, frame 1" /><div>#R$860E(1)</div></div>
+<div class="cel"><img src="images/udgs/spr_bird_2.png" alt="Bird, frame 2" /><div>#R$866A(2)</div></div>
+<div class="cel"><img src="images/udgs/spr_bird_3.png" alt="Bird, frame 3" /><div>#R$86C6(3)</div></div>
+<div class="cel"><img src="images/udgs/spr_bird_4.png" alt="Bird, frame 4" /><div>#R$8722(4)</div></div>
+<div class="cel"><img src="images/udgs/spr_bird_5.png" alt="Bird, frame 5" /><div>#R$8778(5)</div></div>
+</div></figure>
+</div>
+
+<h3 class="ref-subsection" id="ufo">UFO</h3>
+
+<div class="reel-row">
+<figure class="pic">
+<div class="plate"><img src="images/udgs/spr_ufo_flight.png" alt="UFO in flight" /></div>
+<figcaption><div class="name">#R$A902(UFO in flight)</div></figcaption>
+</figure>
+<figure class="reel"><div class="cels">
+<div class="cel"><img src="images/udgs/spr_ufo_1.png" alt="UFO, frame 1" /><div>#R$83B0(1)</div></div>
+<div class="cel"><img src="images/udgs/spr_ufo_2.png" alt="UFO, frame 2" /><div>#R$8406(2)</div></div>
+<div class="cel"><img src="images/udgs/spr_ufo_3.png" alt="UFO, frame 3" /><div>#R$8462(3)</div></div>
+<div class="cel"><img src="images/udgs/spr_ufo_4.png" alt="UFO, frame 4" /><div>#R$84C4(4)</div></div>
+<div class="cel"><img src="images/udgs/spr_ufo_5.png" alt="UFO, frame 5" /><div>#R$852C(5)</div></div>
+<div class="cel"><img src="images/udgs/spr_ufo_6.png" alt="UFO, frame 6" /><div>#R$859A(6)</div></div>
+</div></figure>
+</div>
+
+<h3 class="ref-subsection" id="alien-blast">Blast of an alien</h3>
+
+<div class="reel-row">
+<figure class="pic">
+<div class="plate"><img src="images/udgs/spr_alien_blast.png" alt="Alien blast" /></div>
+<figcaption><div class="name">#R$AA30(Blast)</div></figcaption>
+</figure>
+<figure class="reel"><div class="cels">
+<div class="cel"><img src="images/udgs/spr_alien_blast_1.png" alt="Alien blast, frame 1" /><div>#R$87E6(1)</div></div>
+<div class="cel"><img src="images/udgs/spr_alien_blast_2.png" alt="Alien blast, frame 2" /><div>#R$881C(2)</div></div>
+<div class="cel"><img src="images/udgs/spr_alien_blast_3.png" alt="Alien blast, frame 3" /><div>#R$8852(3)</div></div>
+<div class="cel"><img src="images/udgs/spr_alien_blast_4.png" alt="Alien blast, frame 4" /><div>#R$888C(4)</div></div>
+<div class="cel"><img src="images/udgs/spr_alien_blast_5.png" alt="Alien blast, frame 5" /><div>#R$88CE(5)</div></div>
+</div></figure>
+</div>
+
+<h3 class="ref-subsection" id="bomb">#R$786A(Bomb)</h3>
+
+<div class="pics">
+<figure class="pic">
+<div class="plate"><img src="images/udgs/spr_bomb.png" alt="Bomb" /></div>
+</figure>
+</div>
+
+<h2 class="ref-section" id="sparks">Sparks</h2>
+
+<div class="pics one">
+<figure class="pic">
+<div class="plate"><img src="images/clips/sparks.png" alt="Lost life" /></div>
+<figcaption><div class="name">#R$BC69(Lost life)</div></figcaption>
+</figure>
+</div>
+
+<div class="reel-row">
+<figure class="pic">
+<div class="plate"><img src="images/udgs/spr_spark.png" alt="Spark" /></div>
+<figcaption><div class="name">#R$A8D2(Spark)</div></figcaption>
+</figure>
+<figure class="reel"><div class="cels">
+<div class="cel"><img src="images/udgs/spr_spark_1.png" alt="Spark, frame 1" /><div>#R$8342(1)</div></div>
+<div class="cel"><img src="images/udgs/spr_spark_2.png" alt="Spark, frame 2" /><div>#R$8370(2)</div></div>
+<div class="cel"><img src="images/udgs/spr_spark_3.png" alt="Spark, frame 3" /><div>#R$8386(3)</div></div>
+<div class="cel"><img src="images/udgs/spr_spark_4.png" alt="Spark, frame 4" /><div>#R$8398(4)</div></div>
+<div class="cel"><img src="images/udgs/spr_spark_5.png" alt="Spark, frame 5" /><div>#R$83A6(5)</div></div>
+</div></figure>
+</div>

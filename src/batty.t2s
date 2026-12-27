@@ -1,0 +1,14 @@
+; tap2sna.py config for Batty. The Makefile runs it with the entry point and
+; the stack pointer.
+
+https://spectrumcomputing.co.uk/pub/sinclair/games/b/Batty.tzx.zip
+--tape-name BATTY.TZX
+--tape-sum b5bc4500b7a9c729cd9dea0dedccae07
+
+; The tape's loader reads the program to $5B00, moves it up to $6800 and jumps
+; there. Stop at that jump.
+--start 0x6800
+
+; The move leaves a copy of the program's start from $5B00 to $67FF. The game
+; uses this span as workspace.
+--ram poke=0x5B00-0x67FF,0

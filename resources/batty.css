@@ -1,0 +1,793 @@
+/* Batty: the identity layer over the theme.
+   Colors are the Spectrum's, as SkoolKit renders them. A link has the normal
+   cyan of the border's bars and takes the bright one under the pointer. */
+
+:root {
+  --zx-black:   #000000;
+  --zx-cyan:    #00c6c5;   /* INK 5 */
+  --zx-white:   #cdc6cd;   /* INK 7 */
+  --zx-red-bright:     #ff0000;   /* INK 2, BRIGHT 1 */
+  --zx-magenta-bright: #ff00ff;   /* INK 3, BRIGHT 1 */
+  --zx-green-bright:   #00ff00;   /* INK 4, BRIGHT 1 */
+  --zx-cyan-bright:    #00ffff;   /* INK 5, BRIGHT 1 */
+  --zx-yellow-bright:  #ffff00;   /* INK 6, BRIGHT 1 */
+  --zx-white-bright:   #ffffff;   /* INK 7, BRIGHT 1 */
+
+  --bg:          var(--zx-black);
+  --surface-mid: #3a383a;
+  --border:      #2b292b;
+  --rule:        #1d1c1d;
+  --tint:        transparent;
+  --card:        #0e0e0e;
+  --hover:       #001a1a;
+  --text:            var(--zx-white);
+  --text-strong:     var(--zx-white-bright);
+  --text-dim:        #8f8a8f;
+  --text-dim-raised: #a09aa0;
+  --code-punct:      #a09aa0;
+  --red:     var(--zx-red-bright);
+  --magenta: var(--zx-magenta-bright);
+  --green:   var(--zx-green-bright);
+  --cyan:    var(--zx-cyan);
+  --yellow:  var(--zx-yellow-bright);
+  --link-hover: var(--zx-cyan-bright);
+  --header-bg:   var(--bg);
+  --header-blur: none;
+
+  /* One color for each kind of entry, on its map, its label and its card. */
+  --kind-code:    var(--zx-yellow-bright);
+  --kind-data:    var(--zx-green-bright);
+  --kind-status:  var(--zx-red-bright);
+  --kind-unused:  var(--text-dim-raised);
+  --kind:         var(--zx-white-bright);
+
+  /* The bands of the title on the loading screen, in the title's own
+     proportions. */
+  --bands: linear-gradient(
+    var(--zx-cyan-bright) 0 44%,
+    var(--zx-magenta-bright) 44% 56%,
+    var(--zx-red-bright) 56% 78%,
+    var(--zx-yellow-bright) 78%);
+
+  --font-game: 'Batty', var(--font-mono);
+
+  /* One pixel of the game, in the frame and in the pattern around it. */
+  --px: 3px;
+  --index-measure: var(--measure);
+  --gutter: 24px;
+  --type-body:    17px;
+  --header-height: 96px;
+}
+
+/* A game pixel covers a whole number of device pixels. A length is rounded up,
+   because the browser cuts a border to whole pixels. */
+@media (resolution: 1.25dppx) { :root { --px: 3.2px; } }
+@media (resolution: 1.5dppx)  { :root { --px: 2.66667px; } }
+@media (resolution: 1.75dppx) { :root { --px: 2.85715px; } }
+
+/* Capitals, digits and some punctuation, in one weight. A character that the
+   game lacks comes from the monospace face. An em is 8 pixels of a glyph, so a
+   size is a multiple of 8 px. */
+@font-face {
+  font-family: 'Batty';
+  src: url(batty-font.woff2) format('woff2'),
+       url(batty-font.ttf) format('truetype');
+  font-display: swap;
+}
+
+/* ── Page frame ──────────────────────────── */
+
+:root {
+  --measure: calc(280 * var(--px));
+  image-rendering: pixelated;
+}
+body:is([class*="Asm-"], .MemoryMap, .RoutinesMap, .DataMap, .UnusedMap,
+        .GameStatusBuffer) {
+  --measure: calc(408 * var(--px));
+}
+
+body {
+  position: relative;
+  min-height: 100vh;
+  margin: 0 auto;
+  border: calc(8 * var(--px)) solid transparent;
+  /* As wide as the shadow of the border in the game, which takes BRIGHT away.
+     This shade does the same to a bright color. */
+  box-shadow: calc(8 * var(--px)) calc(8 * var(--px)) 0 rgb(0 0 0 / 22.7%);
+}
+
+/* From each corner a side runs for a whole number of its periods, 64 pixels
+   across and 56 down, and ends with a pipe. A bar joins the two parts. It is 24
+   pixels long or longer. The first 16 rows of the bar at each corner are out of
+   view, as in the game. */
+.frame {
+  --left:   calc(56 * var(--px) + round(down, 50% - 68 * var(--px), 64 * var(--px)));
+  --right:  calc(112 * var(--px) + round(down, 100% - 136 * var(--px), 64 * var(--px)) - var(--left));
+  --top:    calc(48 * var(--px) + round(down, 50% - 60 * var(--px), 56 * var(--px)));
+  --bottom: calc(96 * var(--px) + round(down, 100% - 120 * var(--px), 56 * var(--px)) - var(--top));
+  position: absolute;
+  inset: calc(-8 * var(--px));
+  pointer-events: none;
+}
+.frame > * { position: absolute; }
+.frame i {
+  background-repeat: no-repeat, repeat-x, repeat-y;
+  background-size:
+    calc(32 * var(--px)) calc(8 * var(--px)),
+    calc(64 * var(--px)) calc(8 * var(--px)),
+    calc(8 * var(--px)) calc(56 * var(--px));
+}
+.frame i:nth-of-type(1) {
+  top: 0;
+  left: 0;
+  width: var(--left);
+  height: var(--top);
+  background-image: url(images/frame-corner-tl.png), url(images/frame-band-tl.png), url(images/frame-side-left.png);
+  background-position: left top, left calc(32 * var(--px)) top, left top calc(-8 * var(--px));
+}
+.frame i:nth-of-type(2) {
+  top: 0;
+  right: 0;
+  width: var(--right);
+  height: var(--top);
+  background-image: url(images/frame-corner-tr.png), url(images/frame-band-tr.png), url(images/frame-side-right.png);
+  background-position: right top, right calc(32 * var(--px)) top, right top calc(-8 * var(--px));
+}
+.frame i:nth-of-type(3) {
+  bottom: 0;
+  left: 0;
+  width: var(--left);
+  height: var(--bottom);
+  background-image: url(images/frame-corner-bl.png), url(images/frame-band-bl.png), url(images/frame-side-left.png);
+  background-position: left bottom, left calc(32 * var(--px)) bottom, left bottom calc(-32 * var(--px));
+}
+.frame i:nth-of-type(4) {
+  bottom: 0;
+  right: 0;
+  width: var(--right);
+  height: var(--bottom);
+  background-image: url(images/frame-corner-br.png), url(images/frame-band-br.png), url(images/frame-side-right.png);
+  background-position: right bottom, right calc(32 * var(--px)) bottom, right bottom calc(-32 * var(--px));
+}
+.frame b { border: 0 solid; }
+.frame b:nth-of-type(-n+2) {
+  left: var(--left);
+  right: var(--right);
+  height: calc(8 * var(--px));
+  border-image: url(images/frame-bar-top.png) 0 8 fill / 0 calc(8 * var(--px));
+}
+.frame b:nth-of-type(2) { bottom: 0; border-image-source: url(images/frame-bar-bottom.png); }
+.frame b:nth-of-type(n+3) {
+  top: var(--top);
+  bottom: var(--bottom);
+  width: calc(8 * var(--px));
+  border-image: url(images/frame-bar-left.png) 8 0 fill / calc(8 * var(--px)) 0;
+}
+.frame b:nth-of-type(4) { right: 0; border-image-source: url(images/frame-bar-right.png); }
+
+/* ── Scenery ─────────────────────────────── */
+
+/* The game's four background tiles: black lines on colored areas, each tile in
+   its own color. */
+:root {
+  position: relative;
+  background: var(--scenery);
+}
+:root::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--tile) 0 0 / calc(16 * var(--px)) calc(16 * var(--px));
+}
+
+/* The pattern scrolls at half the speed of the page. Its lower edge meets the
+   lower edge of the page at the end of the scroll. */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    :root::before {
+      bottom: auto;
+      height: calc(50% + 50vh);
+      animation: scenery 1ms linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+}
+@keyframes scenery {
+  to { transform: translateY(calc(100% - 100vh)); }
+}
+:root:has(> :is(.GameIndex, .RoutinesMap, .Asm-c)) {
+  --tile: url(images/scenery-1.png);
+  --scenery: var(--zx-yellow-bright);
+}
+:root:has(> :is(.DataMap, .Asm-b, .Asm-w, .Asm-s, .GameStatusBuffer, .Asm-g)) {
+  --tile: url(images/scenery-2.png);
+  --scenery: var(--zx-green-bright);
+}
+:root:has(> :is(.Graphics, .Prizes, .Rounds, .Sound)) {
+  --tile: url(images/scenery-3.png);
+  --scenery: var(--zx-cyan-bright);
+}
+:root:has(> :is(.MemoryMap, .UnusedMap, .Asm-u, .Glossary)) {
+  --tile: url(images/scenery-4.png);
+  --scenery: var(--zx-white-bright);
+}
+
+/* ── Links and focus ─────────────────────── */
+
+a:hover,
+a.map-entry-title:hover,
+footer a:hover { color: var(--link-hover); }
+
+:focus-visible {
+  outline: 2px solid var(--zx-yellow-bright);
+  outline-offset: 2px;
+}
+
+/* ── Header bar ──────────────────────────── */
+
+table.header { border-bottom: 0; }
+table.header::after {
+  content: '';
+  display: block;
+  height: 5px;
+  background: var(--bands);
+}
+table.header td { padding: 9px 0 10px; }
+td.logo a, td.logo img { display: block; }
+
+/* Each glyph is 0.75em high and sits in the middle of its line. The stops
+   color its six pixel rows. */
+td.page-header { flex: 0 1 auto; white-space: normal; }
+td.page-header h1 {
+  font-family: var(--font-game);
+  font-size: 24px;
+  line-height: 1.25;
+  word-spacing: -0.25em;
+  letter-spacing: 0;
+  text-align: right;
+  color: transparent;
+  background: linear-gradient(
+    var(--zx-cyan-bright) 0 0.5em,
+    var(--zx-magenta-bright) 0.5em 0.625em,
+    var(--zx-red-bright) 0.625em 0.875em,
+    var(--zx-yellow-bright) 0.875em) 0 0 / 100% 1.25em;
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+@media (forced-colors: active) {
+  :root { background: none; }
+  :root::before { content: none; }
+  td.page-header h1 { color: CanvasText; background: none; }
+}
+
+/* ── Home page ───────────────────────────── */
+
+header { padding: 28px 0 0; }
+
+/* The heading's text stays for a reader who does not see the picture. */
+.game-title { font-size: 0; }
+.game-title::before {
+  content: '';
+  display: block;
+  width: 512px;
+  max-width: 100%;
+  aspect-ratio: 4 / 3;
+  margin: 0 auto;
+  background: url(images/scr/loading_screen.png) center / contain no-repeat;
+}
+
+.subtitle {
+  margin-top: 20px;
+  font-family: var(--font-game);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: 0;
+  word-spacing: -0.25em;
+  color: var(--text);
+  text-wrap: balance;
+}
+
+.divider {
+  height: 9px;
+  margin: 24px 0 28px;
+  background: var(--bands);
+}
+.divider::after { content: none; }
+
+.section { --section-color: var(--text-dim-raised); }
+.section-label {
+  font-family: var(--font-game);
+  font-size: 16px;
+  letter-spacing: 0;
+  word-spacing: -0.25em;
+}
+.section-label::after { background: var(--border); opacity: 1; }
+
+.link-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+a.link-card {
+  --section-color: var(--kind);
+  padding: 18px;
+  background: var(--card);
+  border-radius: 0;
+  font-family: var(--font-game);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
+  word-spacing: -0.25em;
+  text-transform: uppercase;
+  color: var(--kind);
+}
+a.link-card::before { border-radius: 0; }
+a.link-card:hover { color: var(--kind); transform: none; }
+
+/* ── Kinds of entry ──────────────────────── */
+
+body:is(.RoutinesMap, .Asm-c),
+.link-card[href$="maps/routines.html"] { --kind: var(--kind-code); }
+body:is(.DataMap, .Asm-b, .Asm-w, .Asm-s),
+.link-card[href$="maps/data.html"] { --kind: var(--kind-data); }
+body:is(.GameStatusBuffer, .Asm-g),
+.link-card[href$="buffers/gbuffer.html"] { --kind: var(--kind-status); }
+body:is(.UnusedMap, .Asm-u),
+.link-card[href$="maps/unused.html"] { --kind: var(--kind-unused); }
+
+td.map-c a { color: var(--kind-code); }
+td:is(.map-b, .map-w, .map-s) a { color: var(--kind-data); }
+td.map-g a { color: var(--kind-status); }
+td.map-u a { color: var(--kind-unused); }
+table.map td a[href] { font-family: inherit; font-size: inherit; }
+table.map td[class$="-desc"] { font-family: var(--font-sans); font-size: 16px; }
+table.map td :is(div.map-entry-title-10, div.map-entry-title-11) { font-size: inherit; }
+table.map > tbody > tr > td:first-child { text-align: left; }
+table.map > tbody > tr > td:not([class$="-desc"]) { line-height: 22px; }
+div.map-intro:empty { display: none; }
+table.map td a:hover { color: var(--link-hover); }
+
+/* ── Headings and prose ──────────────────── */
+
+h1, h2, h3, h4 { color: var(--text-strong); }
+
+.page-content :is(h2, h3) {
+  font-family: var(--font-game);
+  font-weight: 400;
+  line-height: 1.25;
+  word-spacing: -0.25em;
+  text-transform: uppercase;
+}
+.page-content h2 { font-size: 24px; margin-top: 48px; }
+.page-content h3 { font-size: 16px; margin-top: 36px; }
+.page-content > :is(h2, h3):first-child { margin-top: 0; }
+
+:is(div.description, div.box-title, div.list-entry-title, footer .release) {
+  font-family: var(--font-game);
+  font-size: 16px;
+  font-weight: 700;
+  font-synthesis: none;
+  line-height: 1.5;
+  letter-spacing: 0;
+  word-spacing: -0.25em;
+  text-transform: uppercase;
+}
+div:is(.description, .box-title, .list-entry-title) { color: var(--text-strong); }
+div.description {
+  margin: 20px 0;
+  background: var(--card);
+  border-left: 6px solid var(--kind);
+  border-radius: 0;
+}
+div:is(.box, .box-1, .box-2, .list-entry, .list-entry-1, .list-entry-2) { border-radius: 0; }
+
+code { color: var(--text); }
+span.register, td.register { color: var(--zx-white-bright); }
+
+/* On a narrow screen the wide capitals would take room from the columns. */
+@media (min-width: 1001px) {
+  main.page-content table:is(.map, .input, .output) th {
+    font-family: var(--font-game);
+    font-size: 16px;
+    font-weight: 700;
+    font-synthesis: none;
+    line-height: 1.25;
+    letter-spacing: 0;
+    word-spacing: -0.25em;
+    text-transform: uppercase;
+  }
+}
+
+/* ── Sprites and pictures ────────────────── */
+
+/* A sprite has a black outline and a black shadow, so it stands on the shaded
+   cyan that the border throws on a cyan playfield. */
+img[src*="/spr_"] {
+  padding: 12px;
+  background: var(--zx-cyan);
+}
+
+.page-content img { max-width: 100%; height: auto; }
+audio { width: 380px; max-width: 100%; }
+
+/* ── Catalogs of pictures ────────────────── */
+
+.pics,
+.reel-row {
+  display: grid;
+  gap: 16px;
+  margin: 20px 0;
+}
+.pics { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.pics.one { grid-template-columns: minmax(0, 1fr); }
+.pics.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.pics.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.pics.digits { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+.reel-row { grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); }
+
+/* The plates of a row have one height, and so do the captions. */
+figure:is(.pic, .reel) {
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+  row-gap: 0;
+  margin: 0;
+  background: var(--card);
+  border: 1px solid var(--border);
+}
+.pic:not(:has(figcaption)) { grid-row: auto; }
+:is(.pic, .reel) figcaption {
+  padding: 10px 14px 12px;
+  font-size: 15px;
+  line-height: 1.45;
+}
+.pic .name { font-weight: 600; }
+/* Titles and captions keep their own font in a link. */
+.page-content :is(h2, h3, figcaption) a[href] { font: inherit; }
+
+:is(.plate, .cels) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.plate { min-height: 96px; }
+.plate img:not([src*="/spr_"], [src*="/clips/"], [src*="/scr/"]) { margin: 16px; }
+.plate.glyphs { flex-wrap: wrap; padding: 8px 0; }
+.plate.glyphs img { margin: 8px 16px; }
+.cels { flex-wrap: wrap; align-content: center; justify-content: space-evenly; padding: 8px; }
+.cel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  align-self: stretch;
+  justify-content: space-between;
+}
+.cel img { margin: auto; }
+.cel img[src*="/spr_"] { padding-inline: 4px; }
+.cel div { font-size: 15px; line-height: 24px; }
+.page-content .cel a[href] { padding: 0 8px; font: inherit; text-decoration: underline; color: var(--zx-black); }
+.reel .cels:last-child { grid-row: span 2; }
+
+/* The plate of a sprite has the color of the sprite's own padding. */
+.plate:has(img[src*="/spr_"], img[src*="/pic_brick"]),
+.cels { background: var(--zx-cyan); }
+
+.clip-card {
+  display: grid;
+  grid-template-columns: 256px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+  margin: 16px 0;
+  padding: 16px;
+  background: var(--card);
+  border: 1px solid var(--border);
+}
+.page-content .clip-card h3 { margin-top: 0; }
+.clip-card .paragraph:first-child { margin-top: 0; }
+.clip-card dl {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 6px 16px;
+  margin: 14px 0 0;
+  font-size: 15px;
+  line-height: 1.45;
+}
+.clip-card dt { color: var(--text-dim-raised); }
+.clip-card dd { margin: 0; }
+
+/* ── Entry navigation ────────────────────── */
+
+table.asm-navigation,
+table.asm-navigation > tbody { display: block; }
+table.asm-navigation tr {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: baseline;
+  column-gap: 24px;
+}
+table.asm-navigation :is(td.prev, td.up, td.next) { width: auto; }
+table.asm-navigation :is(td.prev, td.next) {
+  overflow: clip;
+  overflow-clip-margin: 6px;   /* room for a focus outline */
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+table.asm-navigation a:focus-visible { outline-offset: 4px; }
+table.asm-navigation td.up a[href] {
+  font-family: var(--font-game);
+  font-size: 16px;
+  text-transform: uppercase;
+}
+table.asm-navigation .nav-title {
+  margin: 0 4px;
+  font-family: var(--font-sans);
+  color: var(--text-dim-raised);
+}
+
+/* ── Listing ─────────────────────────────── */
+
+/* A row of code is 28px high. An instruction wider than its column, which holds
+   16 bytes, wraps after a comma, and only its own row grows. The last track of
+   a group is flexible, so it takes all the height that a long comment needs
+   beyond its rows. */
+table.disassembly {
+  display: grid;
+  margin-top: 16px;
+  grid-template-columns:
+    [label] max-content [address] max-content
+    [instruction] fit-content(calc(70ch + 18px)) [comment] minmax(0, 1fr);
+}
+table.disassembly > tbody {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+}
+table.disassembly > tbody > tr { display: contents; }
+table.disassembly > tbody.group {
+  grid-template-rows: repeat(var(--rows), minmax(28px, auto)) 1fr;
+}
+table.disassembly > tbody.group > tr > td {
+  width: auto;
+  padding: 2px 18px 2px 0;
+  line-height: 24px;
+}
+table.disassembly td.asm-label { grid-column: label; color: var(--kind); }
+table.disassembly td[class^="address-"] { grid-column: address; }
+table.disassembly td.instruction {
+  grid-column: instruction;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+/* A second line starts under the first operand. */
+table.disassembly > tbody.group > tr > td.instruction {
+  padding-left: 5ch;
+  text-indent: -5ch;
+}
+/* A zero-width space gives the line a place to break before a number. */
+td.instruction .hljs-number::before { content: '\200B'; }
+table.disassembly > tbody.group > tr > td[class^="comment-"] {
+  grid-column: comment;
+  grid-row: 1 / -1;
+  padding: 2px 0 2px 16px;
+}
+table.disassembly > tbody > tr > td.routine-comment {
+  grid-column: 1 / -1;
+  padding: 0 0 16px;
+}
+table.disassembly :is(div.details, div.comments) { padding: 0; }
+table.disassembly td.routine-comment div.paragraph:first-child { margin-top: 0; }
+/* An entry without a description. */
+table.disassembly > tbody.block:has(div.details):not(:has(div.paragraph, table)) { display: none; }
+table.disassembly > tbody.group + tbody.block > tr > td.routine-comment { padding-top: 20px; }
+
+/* The theme draws the line of a group on the row that holds its comment. The
+   comment cell of an uncommented group is empty. */
+table.disassembly > tbody > tr:has(> td.comment-1:not(:empty)) > td { border-top: 0; }
+table.disassembly > tbody.group:has(> tr > td.comment-1:not(:empty)),
+table.disassembly > tbody.group > tr > td.comment-1:not(:empty) {
+  box-shadow: inset 0 1px 0 var(--border);
+}
+/* On a data page, a line also ends a comment above rows without one. */
+body:not(.Asm-c) table.disassembly > tbody.group:has(> tr > td.comment-1:not(:empty)) + tbody.group:has(> tr > td.comment-1:empty) {
+  box-shadow: inset 0 1px 0 var(--border);
+}
+
+td.instruction .hljs-keyword  { color: var(--text-strong); }
+td.instruction .hljs-built_in { color: var(--text); }
+td.instruction .hljs-number   { color: var(--zx-magenta-bright); }
+/* Every operand of a data page is a number. */
+body:not(.Asm-c) td.instruction .hljs-number { color: var(--text); }
+td.address-1 { color: var(--text-dim); }
+td.address-2 { color: var(--text-strong); }
+td.comment-1 { font-size: 16px; }
+
+/* ── Footer ──────────────────────────────── */
+
+footer { margin-top: 32px; padding: 24px 0; }
+/* The home page opens on this line. */
+body.GameIndex footer .release { display: none; }
+body.GameIndex footer { margin-top: 0; }
+body.GameIndex .section:last-child { margin-bottom: 0; }
+footer .copyright { margin: 12px 0; }
+
+/* ── Narrow screens ──────────────────────── */
+
+@media (max-width: 1000px) {
+  /* A comment goes above its rows of code, and a label above its own row. */
+  table.disassembly { grid-template-columns: [address] max-content [instruction] minmax(0, 1fr); }
+  table.disassembly > tbody.group {
+    grid-template-rows: none;
+    padding: 8px 0;
+  }
+  table.disassembly > tbody.group > tr > td[class^="comment-"] {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    order: -1;
+    margin-bottom: 6px;
+    padding: 4px 12px;
+  }
+  table.disassembly > tbody.group > tr > td.comment-1:not(:empty) { box-shadow: none; }
+  table.disassembly td.asm-label { grid-column: 1 / -1; }
+  table.disassembly td:is(.asm-label, [class^="comment-"]):empty { display: none; }
+  /* A link to an instruction shows the comment above it as well. */
+  table.disassembly td[class^="address-"] span[id] { scroll-margin-top: 140px; }
+}
+
+@media (max-width: 700px) {
+  :root {
+    --px: 2px;
+    --gutter: 16px;
+    --header-height: 16px;
+  }
+  table.header { position: static; }
+  table.header tr {
+    flex-wrap: wrap;
+    column-gap: 16px;
+    row-gap: 0;
+  }
+  td.page-header h1 { font-size: 16px; text-align: left; }
+  .page-content h2 { font-size: 16px; }
+  .link-grid { grid-template-columns: minmax(0, 1fr); }
+  table.asm-navigation .nav-title { display: none; }
+  .page-content table:is(.default, .map, [class=""]) { display: block; overflow-x: auto; }
+  .page-content table[class=""] img[src*="/udgs/"] { max-width: none; }
+  /* A description gets the full width, under the row that it describes. */
+  body.GameStatusBuffer table.map tbody { display: block; }
+  body.GameStatusBuffer table.map > tbody > tr { display: grid; grid-template-columns: max-content 1fr; }
+  body.GameStatusBuffer table.map > tbody > tr > :last-child { grid-column: 1 / -1; padding: 7px 8px; }
+  body.GameStatusBuffer table.map > tbody > tr > td:not(:last-child) { border-bottom: 0; }
+  /* Room for a row of 8 bytes. */
+  table.disassembly > tbody.group > tr > td:is(.instruction, [class^="address-"]) { font-size: 13px; }
+  table.disassembly > tbody.group > tr > td[class^="address-"] { padding-right: 8px; }
+  table.disassembly > tbody.group > tr > td.instruction { padding-right: 0; }
+  .game-title::before,
+  .page-content img[src*="/scr/"],
+  .pics.one img[src*="/clips/"] { image-rendering: auto; }
+  .pics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pics:is(.two, .three, .digits),
+  .reel-row { grid-template-columns: minmax(0, 1fr); }
+  .clip-card { grid-template-columns: minmax(0, 1fr); }
+  .clip-card .clip { justify-self: center; }
+}
+
+@media (max-width: 700px) and (resolution: 1.25dppx) { :root { --px: 2.4px; } }
+@media (max-width: 700px) and (resolution: 1.75dppx) { :root { --px: 2.28572px; } }
+
+/* ── Print ───────────────────────────────── */
+
+@media print {
+  /* Dark on white, with every color dark enough to read. */
+  :root {
+    --bg:          #ffffff;
+    --card:        #ffffff;
+    --border:      #a0a0a0;
+    --rule:        #c0c0c0;
+    --surface-mid: #a0a0a0;
+    --text:            #000000;
+    --text-strong:     #000000;
+    --text-dim:        #505050;
+    --text-dim-raised: #505050;
+    --code-punct:      #505050;
+    --cyan:    #006060;
+    --magenta: #900090;
+    --green:   #006000;
+    --yellow:  #605000;
+    --red:     #b00000;
+    --zx-white-bright: #000000;
+    --zx-magenta-bright: var(--magenta);
+    --kind-code:   var(--yellow);
+    --kind-data:   var(--green);
+    --kind-status: var(--red);
+    background: none;
+  }
+  :root::before { content: none; }
+  body { margin: 0; border: 0; box-shadow: none; }
+  .frame { display: none; }
+  .game-title::before { print-color-adjust: exact; }
+  .page-content :is(h2, h3, tr:has(th)) { break-after: avoid; }
+  :is(figure, .round-card, .clip-card, .box, .section),
+  body.Asm-c table.disassembly > tbody.group,
+  body.GameStatusBuffer table.map > tbody > tr:not(:has(table)) { break-inside: avoid; }
+  /* These pictures have white ink only. */
+  img:is([src*="/udgs/font_"], [src*="/udgs/pic_p"]):not([src*="_blank"]) { filter: invert(1); }
+  /* The ink of these pictures is light. */
+  td.logo img,
+  img[src*="/udgs/border_"] {
+    background: var(--zx-black);
+    print-color-adjust: exact;
+  }
+  td.page-header h1 { color: var(--text-strong); background: none; }
+}
+
+/* Rounds page: one card per layout, two to a row where the column allows. */
+.round-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 14px;
+  margin: 14px 0 24px;
+}
+
+.round-card {
+  min-width: 0;
+  padding: 14px 16px;
+  background: var(--card);
+  border: 1px solid var(--border);
+}
+
+.round-head { margin-bottom: 10px; }
+
+div.round-head h3 { margin: 0; }
+
+.round-numbers {
+  font-size: var(--type-small);
+  color: var(--text-dim-raised);
+}
+
+.round-field {
+  display: block;
+  /* The column gives the picture a size between whole multiples. */
+  image-rendering: auto;
+}
+
+.round-facts {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 4px 14px;
+  margin-top: 12px;
+  font-size: var(--type-small);
+  line-height: 1.5;
+}
+
+.round-facts dt { color: var(--text-dim-raised); }
+
+.round-bricks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 14px;
+}
+
+.round-brick { white-space: nowrap; }
+
+.round-brick img {
+  margin-right: 4px;
+  vertical-align: middle;
+  /* Black bricks need an edge on the dark card. */
+  outline: 1px solid var(--surface-mid);
+}
+
+.round-figures {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin: 14px 0;
+}
+
+.round-figures img { display: block; }
+
+.round-figures figcaption {
+  margin-top: 6px;
+  font-size: var(--type-small);
+}
+
+/* Room for a range of bits, which would break at its dash. */
+.page-content table.default td:first-child { min-width: 64px; }
