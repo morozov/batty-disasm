@@ -31,8 +31,6 @@
   --cyan:    var(--zx-cyan);
   --yellow:  var(--zx-yellow-bright);
   --link-hover: var(--zx-cyan-bright);
-  --header-bg:   var(--bg);
-  --header-blur: none;
 
   /* One color for each kind of entry, on its map, its label and its card. */
   --kind-code:    var(--zx-yellow-bright);
@@ -88,8 +86,6 @@ body:is([class*="Asm-"], .MemoryMap, .RoutinesMap, .DataMap, .UnusedMap,
 
 body {
   position: relative;
-  min-height: 100vh;
-  margin: 0 auto;
   border: calc(8 * var(--px)) solid transparent;
   /* As wide as the shadow of the border in the game, which takes BRIGHT away.
      This shade does the same to a bright color. */
@@ -215,10 +211,6 @@ body {
 
 /* ── Links and focus ─────────────────────── */
 
-a:hover,
-a.map-entry-title:hover,
-footer a:hover { color: var(--link-hover); }
-
 :focus-visible {
   outline: 2px solid var(--zx-yellow-bright);
   outline-offset: 2px;
@@ -238,13 +230,12 @@ td.logo a, td.logo img { display: block; }
 
 /* Each glyph is 0.75em high and sits in the middle of its line. The stops
    color its six pixel rows. */
-td.page-header { flex: 0 1 auto; white-space: normal; }
+td.page-header { flex: 0 1 auto; }
 td.page-header h1 {
   font-family: var(--font-game);
   font-size: 24px;
   line-height: 1.25;
   word-spacing: -0.25em;
-  letter-spacing: 0;
   text-align: right;
   color: transparent;
   background: linear-gradient(
@@ -282,9 +273,7 @@ header { padding: 28px 0 0; }
   margin-top: 20px;
   font-family: var(--font-game);
   font-size: 16px;
-  font-weight: 400;
   line-height: 1.5;
-  letter-spacing: 0;
   word-spacing: -0.25em;
   color: var(--text);
   text-wrap: balance;
@@ -301,10 +290,9 @@ header { padding: 28px 0 0; }
 .section-label {
   font-family: var(--font-game);
   font-size: 16px;
-  letter-spacing: 0;
   word-spacing: -0.25em;
 }
-.section-label::after { background: var(--border); opacity: 1; }
+.section-label::after { background: var(--border); }
 
 .link-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
@@ -315,14 +303,13 @@ a.link-card {
   border-radius: 0;
   font-family: var(--font-game);
   font-size: 16px;
-  font-weight: 400;
   line-height: 1.5;
   word-spacing: -0.25em;
   text-transform: uppercase;
   color: var(--kind);
 }
 a.link-card::before { border-radius: 0; }
-a.link-card:hover { color: var(--kind); transform: none; }
+a.link-card:hover { color: var(--kind); }
 
 /* ── Kinds of entry ──────────────────────── */
 
@@ -340,11 +327,9 @@ td:is(.map-b, .map-w, .map-s) a { color: var(--kind-data); }
 td.map-g a { color: var(--kind-status); }
 td.map-u a { color: var(--kind-unused); }
 table.map td a[href] { font-family: inherit; font-size: inherit; }
-table.map td[class$="-desc"] { font-family: var(--font-sans); font-size: 16px; }
+table.map td[class$="-desc"] { font-size: 16px; }
 table.map td :is(div.map-entry-title-10, div.map-entry-title-11) { font-size: inherit; }
-table.map > tbody > tr > td:first-child { text-align: left; }
 table.map > tbody > tr > td:not([class$="-desc"]) { line-height: 22px; }
-div.map-intro:empty { display: none; }
 table.map td a:hover { color: var(--link-hover); }
 
 /* ── Headings and prose ──────────────────── */
@@ -368,7 +353,6 @@ h1, h2, h3, h4 { color: var(--text-strong); }
   font-weight: 700;
   font-synthesis: none;
   line-height: 1.5;
-  letter-spacing: 0;
   word-spacing: -0.25em;
   text-transform: uppercase;
 }
@@ -381,20 +365,17 @@ div.description {
 }
 div:is(.box, .box-1, .box-2, .list-entry, .list-entry-1, .list-entry-2) { border-radius: 0; }
 
-code { color: var(--text); }
-span.register, td.register { color: var(--zx-white-bright); }
+span.register { color: var(--zx-white-bright); }
 
 /* On a narrow screen the wide capitals would take room from the columns. */
 @media (min-width: 1001px) {
   main.page-content table:is(.map, .input, .output) th {
     font-family: var(--font-game);
     font-size: 16px;
-    font-weight: 700;
     font-synthesis: none;
     line-height: 1.25;
     letter-spacing: 0;
     word-spacing: -0.25em;
-    text-transform: uppercase;
   }
 }
 
@@ -408,7 +389,6 @@ img[src*="/spr_"] {
 }
 
 .page-content img { max-width: 100%; height: auto; }
-audio { width: 380px; max-width: 100%; }
 
 /* ── Catalogs of pictures ────────────────── */
 
@@ -431,7 +411,6 @@ figure:is(.pic, .reel) {
   grid-row: span 2;
   grid-template-rows: subgrid;
   row-gap: 0;
-  margin: 0;
   background: var(--card);
   border: 1px solid var(--border);
 }
@@ -483,7 +462,6 @@ figure:is(.pic, .reel) {
   border: 1px solid var(--border);
 }
 .page-content .clip-card h3 { margin-top: 0; }
-.clip-card .paragraph:first-child { margin-top: 0; }
 .clip-card dl {
   display: grid;
   grid-template-columns: max-content minmax(0, 1fr);
@@ -493,24 +471,12 @@ figure:is(.pic, .reel) {
   line-height: 1.45;
 }
 .clip-card dt { color: var(--text-dim-raised); }
-.clip-card dd { margin: 0; }
 
 /* ── Entry navigation ────────────────────── */
 
-table.asm-navigation,
-table.asm-navigation > tbody { display: block; }
-table.asm-navigation tr {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-  align-items: baseline;
-  column-gap: 24px;
-}
-table.asm-navigation :is(td.prev, td.up, td.next) { width: auto; }
 table.asm-navigation :is(td.prev, td.next) {
   overflow: clip;
   overflow-clip-margin: 6px;   /* room for a focus outline */
-  white-space: nowrap;
-  text-overflow: ellipsis;
 }
 table.asm-navigation a:focus-visible { outline-offset: 4px; }
 table.asm-navigation td.up a[href] {
@@ -518,43 +484,20 @@ table.asm-navigation td.up a[href] {
   font-size: 16px;
   text-transform: uppercase;
 }
-table.asm-navigation .nav-title {
-  margin: 0 4px;
-  font-family: var(--font-sans);
-  color: var(--text-dim-raised);
-}
+table.asm-navigation .nav-title { margin: 0 4px; }
 
 /* ── Listing ─────────────────────────────── */
 
-/* A row of code is 28px high. An instruction wider than its column, which holds
-   16 bytes, wraps after a comma, and only its own row grows. The last track of
-   a group is flexible, so it takes all the height that a long comment needs
-   beyond its rows. */
+/* An instruction wider than its column, which holds 16 bytes, wraps after a
+   comma, and only its own row grows. */
 table.disassembly {
-  display: grid;
   margin-top: 16px;
   grid-template-columns:
     [label] max-content [address] max-content
     [instruction] fit-content(calc(70ch + 18px)) [comment] minmax(0, 1fr);
 }
-table.disassembly > tbody {
-  display: grid;
-  grid-column: 1 / -1;
-  grid-template-columns: subgrid;
-}
-table.disassembly > tbody > tr { display: contents; }
-table.disassembly > tbody.group {
-  grid-template-rows: repeat(var(--rows), minmax(28px, auto)) 1fr;
-}
-table.disassembly > tbody.group > tr > td {
-  width: auto;
-  padding: 2px 18px 2px 0;
-  line-height: 24px;
-}
-table.disassembly td.asm-label { grid-column: label; color: var(--kind); }
-table.disassembly td[class^="address-"] { grid-column: address; }
+table.disassembly td.asm-label { color: var(--kind); }
 table.disassembly td.instruction {
-  grid-column: instruction;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
@@ -565,24 +508,11 @@ table.disassembly > tbody.group > tr > td.instruction {
 }
 /* A zero-width space gives the line a place to break before a number. */
 td.instruction .hljs-number::before { content: '\200B'; }
-table.disassembly > tbody.group > tr > td[class^="comment-"] {
-  grid-column: comment;
-  grid-row: 1 / -1;
-  padding: 2px 0 2px 16px;
-}
-table.disassembly > tbody > tr > td.routine-comment {
-  grid-column: 1 / -1;
-  padding: 0 0 16px;
-}
-table.disassembly :is(div.details, div.comments) { padding: 0; }
 table.disassembly td.routine-comment div.paragraph:first-child { margin-top: 0; }
 /* An entry without a description. */
 table.disassembly > tbody.block:has(div.details):not(:has(div.paragraph, table)) { display: none; }
-table.disassembly > tbody.group + tbody.block > tr > td.routine-comment { padding-top: 20px; }
 
-/* The theme draws the line of a group on the row that holds its comment. The
-   comment cell of an uncommented group is empty. */
-table.disassembly > tbody > tr:has(> td.comment-1:not(:empty)) > td { border-top: 0; }
+/* A line opens each group. The comment cell of an uncommented group is empty. */
 table.disassembly > tbody.group:has(> tr > td.comment-1:not(:empty)),
 table.disassembly > tbody.group > tr > td.comment-1:not(:empty) {
   box-shadow: inset 0 1px 0 var(--border);

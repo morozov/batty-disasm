@@ -76,7 +76,7 @@ $(SKOOL): $(Z80) $(CTL) $(CTL_EXTRA)
 	if [ $$rc -ne 0 ]; then cat $@.stderr >&2; rm -f $@.tmp $@.stderr; exit $$rc; fi; \
 	cat $@.stderr; rm -f $@.stderr; mv $@.tmp $@
 
-# Every site ships the skill's default theme: dark responsive layout, the listing
+# Every site ships the skill's default theme: responsive layout, the listing
 # in the platform's own monospace face, Z80 syntax highlighting, comment-group
 # hover, and a card-grid index (theme/theme.{ref,css,js}). The theme names no
 # face it does not load — see `references/html-docs.md`. A project layers its

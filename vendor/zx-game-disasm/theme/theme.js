@@ -31,8 +31,8 @@ document.addEventListener('DOMContentLoaded', function () {
      all.
 
      The span class names are highlight.js's — hljs-keyword, hljs-built_in,
-     hljs-number, hljs-string, hljs-comment — because that is the vocabulary
-     theme.css colors and a project stylesheet may extend. */
+     hljs-number, hljs-string — because that is the vocabulary
+     a project's stylesheet colors. */
 
   var KEYWORDS = new Set([
     'LD', 'LDD', 'LDI', 'LDIR', 'LDDR',
